@@ -10,13 +10,13 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Map;
 
 public record UserProfileRequestDTO(
-        @NotBlank(message= "Το email είναι υποχρεωτικό")
+        @NotBlank(message= "The email is required")
         @ValidEmail
         String email,
-        @NotNull(message = "Τα στοιχεία κωδικού είναι υποχρεωτικά")
+        @NotNull(message = "Password details are required.")
         @Valid
         @PasswordMatches
         PasswordRequestDTO passwordRequestDTO,
-        @NotNull(message = "Ο ρόλος είναι υποχρεωτικός")
+        @NotNull(message = "The role is required.")
         Role role
 ) { }

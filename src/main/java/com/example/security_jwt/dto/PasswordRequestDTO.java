@@ -3,9 +3,9 @@ package com.example.security_jwt.dto;
 import jakarta.validation.constraints.NotBlank;
 
 public record PasswordRequestDTO(
-        @NotBlank(message="To password είναι υποχρεωτικό")
+        @NotBlank(message="The password is required.")
         String password,
-        @NotBlank(message="To confirm password είναι υποχρεωτικό")
+        @NotBlank(message="The  confirm password is required.")
         String confirmPassword
 ) {
 }

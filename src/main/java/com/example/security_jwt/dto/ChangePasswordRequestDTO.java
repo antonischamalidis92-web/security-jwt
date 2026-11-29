@@ -6,9 +6,9 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 public record ChangePasswordRequestDTO(
-        @NotBlank(message = "Ο τρέχων κωδικός είναι υποχρεωτικός")
+        @NotBlank(message = "The current password is required.")
         String currentPassword,
-         @NotNull(message = "Τα στοιχεία κωδικού είναι υποχρεωτικά")
+         @NotNull(message = "Password details are required.")
          @Valid
          @PasswordMatches
          PasswordRequestDTO passwordRequestDTO)
