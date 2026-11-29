@@ -23,7 +23,7 @@ public class UserSeviceImpl implements UserService{
     public void changePassword(ChangePasswordRequestDTO request, Principal connectedUser) {
        var userProfile = (UserProfile) ((UsernamePasswordAuthenticationToken) connectedUser).getPrincipal();
         if (!passwordEncoder.matches(request.currentPassword(), userProfile.getPassword())) {
-            throw new WrongCurrentPasswordException("Wrong password");
+            throw new WrongCurrentPasswordException("Wrong current password!");
         }
         userProfile.setPassword(passwordEncoder.encode(request.passwordRequestDTO().password()));
         userProfileRepository.save(userProfile);

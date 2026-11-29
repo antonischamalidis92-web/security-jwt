@@ -20,7 +20,7 @@ public class ControllerExceptionHandler {
     }
 
     @ExceptionHandler(WrongCurrentPasswordException.class)
-    public ResponseEntity<?> handlenWrongPassword(EmailAlreadyExistsException ex) {
+    public ResponseEntity<?> handleWrongPassword(WrongCurrentPasswordException ex) {
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(Map.of("error", ex.getMessage()));
