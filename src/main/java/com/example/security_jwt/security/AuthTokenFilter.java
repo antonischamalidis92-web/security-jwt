@@ -19,15 +19,13 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 
 @Component
-@Slf4j
+@RequiredArgsConstructor
 public class AuthTokenFilter extends OncePerRequestFilter {
 
     public static final String BEARER = "Bearer ";
     public static final String AUTHORIZATION = "Authorization";
-    @Autowired
-    private  JwtUntil jwtUntil;
-    @Autowired
-    private  UserDetailsService userDetailsService;
+    private final JwtUntil jwtUntil;
+    private  final UserDetailsService userDetailsService;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {

@@ -28,8 +28,6 @@ public class JwtUntil {
     @Value("${jwt.expiration}")
     private int jwtExpiration;
 
-
-
     public String generateToken(String email) {
         Map<String, Object> claims = new HashMap<>();
         return createToken(claims, email);
