@@ -23,8 +23,8 @@ public class AuthonticationController {
 
     private final AuthonticationService authonticationService;
 
-        @PostMapping("/signin")
-    public  String authenticationUser( @Valid @RequestBody AuthonticationRequestDTO authonticationRequest) {
+    @PostMapping("/signin")
+    public String authenticationUser(@Valid @RequestBody AuthonticationRequestDTO authonticationRequest) {
         Authentication authentication = authonticationService.authenticate(authonticationRequest);
         UserDetails userDetails = (UserDetails) authentication.getPrincipal();
         String token = authonticationService.generateToken(userDetails.getUsername());

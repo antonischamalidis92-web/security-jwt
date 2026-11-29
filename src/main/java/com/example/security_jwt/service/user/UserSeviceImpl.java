@@ -1,6 +1,7 @@
 package com.example.security_jwt.service.user;
 
 import com.example.security_jwt.dto.ChangePasswordRequestDTO;
+import com.example.security_jwt.exception.WrongCurrentPasswordException;
 import com.example.security_jwt.model.UserProfile;
 import com.example.security_jwt.repository.UserProfileRepository;
 import lombok.RequiredArgsConstructor;
@@ -22,9 +23,9 @@ public class UserSeviceImpl implements UserService{
     public void changePassword(ChangePasswordRequestDTO request, Principal connectedUser) {
        var userProfile = (UserProfile) ((UsernamePasswordAuthenticationToken) connectedUser).getPrincipal();
         if (!passwordEncoder.matches(request.currentPassword(), userProfile.getPassword())) {
-            throw new IllegalStateException("Wrong password");
+            throw new WrongCurrentPasswordException("Wrong password");
         }
-        userProfile.setPassword(passwordEncoder.encode(request.currentPassword()));
+        userProfile.setPassword(passwordEncoder.encode(request.passwordRequestDTO().password()));
         userProfileRepository.save(userProfile);
     }
 }

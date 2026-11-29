@@ -40,7 +40,7 @@ public class AuthonticationServiceImpl implements AuthonticationService {
     @Override
     public void registerUser(UserProfileRequestDTO userRequestDto) {
         if (userRepository.existsByEmail(userRequestDto.email())) {
-            throw new EmailAlreadyExistsException("User already exists with this username " + userRequestDto.email());
+            throw new EmailAlreadyExistsException("User already exists with this username :" + userRequestDto.email());
         }
         UserProfile newUserProfile = new UserProfile(
                 null,
